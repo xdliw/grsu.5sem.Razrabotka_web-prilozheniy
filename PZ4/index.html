@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Веб-Дозор — симулятор блокировщика рекламы</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark player-guest">
+
+  <header class="topbar">
+    <div class="brand">Веб-Дозор <small>симулятор блокировщика рекламы</small></div>
+    <div class="hud">
+      <div class="stat">
+        <span>XP</span>
+        <div class="bar"><div id="xpBar"></div></div>
+        <b id="xpText">100</b>
+      </div>
+      <div class="stat"><span>Трафик</span><b id="trafficText">0 / 500 МБ</b></div>
+      <div class="stat"><span>Очки</span><b id="scoreText">0</b></div>
+      <div class="stat"><span>Серия</span><b id="streakText">0 / 10</b></div>
+      <div class="stat vip-stat"><span>VIP</span><b id="vipText">нет</b></div>
+    </div>
+    <div class="player">Игрок: <b id="playerName">Гость</b></div>
+  </header>
+
+  <main class="layout">
+    <section class="browser">
+      <div class="browser-bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <div class="url">http://free-films-hd.pirate/watch?id=1337</div>
+      </div>
+      <!-- Главный контейнер: на нём делегирование событий -->
+      <div id="arena" class="arena">
+        <div id="quarantine" class="quarantine">Карантин<small>перетащите файл сюда</small></div>
+        <div id="message" class="message" aria-live="polite"></div>
+        <div id="overlay" class="overlay"></div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <h2>Настройки</h2>
+        <label for="nameInput">Имя игрока</label>
+        <input type="text" id="nameInput" maxlength="20" placeholder="Гость">
+        <label for="themeSelect">Тема оформления</label>
+        <select id="themeSelect">
+          <option value="dark">Тёмная</option>
+          <option value="light">Светлая</option>
+          <option value="matrix">Матрица</option>
+        </select>
+      </section>
+
+      <section class="panel">
+        <h2>Сигнатуры угроз</h2>
+        <ul id="signatures" class="signatures"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Журнал угроз</h2>
+        <p>Всего поймано: <b id="logCount">0</b></p>
+        <ol id="logList" class="log-list"></ol>
+        <button type="button" id="clearDb" class="btn secondary">Очистить базу</button>
+      </section>
+    </aside>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
