@@ -64,3 +64,6 @@ if (!fio || !/^\d{4}-\d{2}-\d{2}$/.test(birthdate) || isNaN(new Date(birthdate))
     summary.append(dt, dd);
   });
 }
+
+
+alert(params.getAll('interests').length);
